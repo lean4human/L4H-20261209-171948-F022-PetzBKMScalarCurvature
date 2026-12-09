@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-171948-F022-PetzBKMScalarCurvature",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, let $\\rho$ and $\\sigma$ be strictly positive definite complex $n\\times n$ density matrices. Write $\\rho\\succ\\sigma$ when the eigenvalue vector of $\\rho$ is more mixed than that of $\\sigma$, in the convention of Gibilisco and Isola. Prove or disprove the assertion that the scalar curvature of the Bogoliubov–Kubo–Mori metric on the manifold of strictly positive density matrices satisfies\n$$\n\\rho\\succ\\sigma \\quad\\Longrightarrow\\quad\n\\operatorname{Scal}_{\\mathrm{BKM}}(\\rho)\\ge \\operatorname{Scal}_{\\mathrm{BKM}}(\\sigma).\n$$",
+          "title": "Petz’s conjecture on scalar curvature monotonicity of the Bogoliubov–Kubo–Mori metric",
+          "value": "The inequality would order the scalar curvature of the BKM geometry by spectral mixing in every finite dimension, placing the maximally mixed state at a global maximum."
+        },
+        "zh": {
+          "statement": "任取正整数 $n$，设 $\\rho$ 和 $\\sigma$ 为严格正定的复 $n\\times n$ 密度矩阵。沿用 Gibilisco 和 Isola 的记号，$\\rho\\succ\\sigma$ 表示 $\\rho$ 的特征值向量比 $\\sigma$ 的更混合。证明或否证以下断言。严格正定密度矩阵流形上的博戈柳博夫–久保–森度量的标量曲率满足\n$$\n\\rho\\succ\\sigma \\quad\\Longrightarrow\\quad\n\\operatorname{Scal}_{\\mathrm{BKM}}(\\rho)\\ge \\operatorname{Scal}_{\\mathrm{BKM}}(\\sigma).\n$$",
+          "title": "佩茨关于博戈柳博夫–久保–森度量标量曲率单调性的猜想",
+          "value": "该不等式将用谱混合序比较任意有限维 BKM 几何的标量曲率，并推出最大混合态达到全局最大标量曲率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paolo Gibilisco",
+          "Tommaso Isola"
+        ],
+        "locator": "arXiv:math-ph/0407007v2, §8, Conjecture 8.2 (Petz conjecture), printed and PDF p. 15.",
+        "path": "README.md",
+        "prior_credit": "Gibilisco and Isola attribute the conjecture to Dénes Petz (1994) and restate it as Conjecture 8.2. Their introduction reports the 2 × 2 case and numerical evidence. Theorem 5.3 credits J. Dittmann with the spectral curvature formula. Theorem 8.1 proves the implication from the separate WYD Conjecture 8.1 and leaves the general BKM inequality open in this version.",
+        "revision": "14ee6bfbc6f1075294590afce8ead7a95a02a128",
+        "sha256": "9f052cf4b597ecfb823fe76165111171e0eb3a9a01e59610c108555eb57c7073"
+      },
+      "state": "preparing",
+      "target_digest": "b9d1a1b8273bfad0a73da7e0d6e7c298e042b5094355786d47b18a7c299fbc05"
+    }
+  }
 }
