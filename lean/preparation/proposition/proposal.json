@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, let $\\rho$ and $\\sigma$ be strictly positive definite complex $n\\times n$ density matrices.",
+      "id": "positive-dimensions",
+      "lean_fragment": "noncomputable def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (x y : Fin n → ℝ), 0 < n →\n    petzBkmDensitySpectrum x → petzBkmDensitySpectrum y →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both matrices are Hermitian with trace one. Write their eigenvalues, counted with multiplicity, as $x=\\lambda(\\rho)$ and $y=\\lambda(\\sigma)$ in any order.",
+      "id": "density-spectra",
+      "lean_fragment": "/-- The eigenvalues of a strictly positive density matrix. -/\ndef petzBkmDensitySpectrum {n : ℕ} (x : Fin n → ℝ) : Prop :=\n  (∀ i, 0 < x i) ∧ (∑ i : Fin n, x i) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The relation $\\rho\\succ\\sigma$ means that $x=Ty$ for an $n\\times n$ doubly stochastic real matrix $T$, whose entries are nonnegative and whose rows and columns each sum to one. Equivalently, the sums of the $k$ largest entries of $x$ are at most the corresponding sums for $y$ for $1\\le k<n$.",
+      "id": "spectral-mixing",
+      "lean_fragment": "def petzBkmMoreMixed {n : ℕ} (x y : Fin n → ℝ) : Prop :=\n  ∃ T : Matrix (Fin n) (Fin n) ℝ,\n    (∀ i j, 0 ≤ T i j) ∧\n    (∀ i, (∑ j : Fin n, T i j) = 1) ∧\n    (∀ j, (∑ i : Fin n, T i j) = 1) ∧\n    ∀ i, x i = ∑ j : Fin n, T i j * y j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The metric is the normalized monotone metric associated to $f_1(t)=(t-1)/\\log t$ for $t>0$, with $f_1(1)=1$. Its Chentsov–Morotzova kernel is $c(x,y)=(\\log x-\\log y)/(x-y)$ for distinct positive arguments, with $c(x,x)=1/x$.",
+      "id": "normalized-bkm-kernel",
+      "lean_fragment": "/-- The BKM Chentsov–Morotzova kernel for distinct positive arguments. -/\nnoncomputable def petzBkmKernel (x y : ℝ) : ℝ :=\n  (Real.log x - Real.log y) / (x - y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the continuous extension of the kernel combination in (5.1) at coincident arguments.",
+      "id": "coincident-curvature-arguments",
+      "lean_fragment": "/-- Equation (5.1) for pairwise distinct positive arguments. -/\nnoncomputable def petzBkmHOffDiagonal (x y z : ℝ) : ℝ :=\n  let cxy := petzBkmKernel x y\n  let cxz := petzBkmKernel x z\n  let cyz := petzBkmKernel y z\n  let logDerivativeX := deriv (fun t => Real.log (petzBkmKernel t x)) z\n  let logDerivativeY := deriv (fun t => Real.log (petzBkmKernel t y)) z\n  let h1 := (cxy - z * cxz * cyz) / ((x - z) * (y - z) * cxz * cyz)\n  let h2 := (cxz - cyz) ^ 2 / ((x - y) ^ 2 * cxy * cxz * cyz)\n  let h3 := z * (logDerivativeX - logDerivativeY) / (x - y)\n  let h4 := z * logDerivativeX * logDerivativeY\n  h1 - h2 / 2 + 2 * h3 - h4\n\n/-- The continuous extension of (5.1), including coincident arguments. -/\nnoncomputable def petzBkmH (x y z : ℝ) : ℝ :=\n  limUnder\n    (nhdsWithin (x, y, z) {q : ℝ × ℝ × ℝ |\n      0 < q.1 ∧ 0 < q.2.1 ∧ 0 < q.2.2 ∧\n        q.1 ≠ q.2.1 ∧ q.1 ≠ q.2.2 ∧ q.2.1 ≠ q.2.2})\n    (fun q => petzBkmHOffDiagonal q.1 q.2.1 q.2.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target uses the spectral scalar curvature formula in Theorem 5.3",
+      "id": "trace-one-curvature",
+      "lean_fragment": "/-- Theorem 5.3 on trace-one states, with all spectral multiplicities counted. -/\nnoncomputable def petzBkmScalarCurvature {n : ℕ} (x : Fin n → ℝ) : ℝ :=\n  (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n, petzBkmH (x i) (x j) (x k)) -\n    (∑ i : Fin n, petzBkmH (x i) (x i) (x i)) +\n    (((n : ℝ) ^ 2 - 1) * ((n : ℝ) ^ 2 - 2)) / 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\rho\\succ\\sigma \\quad\\Longrightarrow\\quad\n\\operatorname{Scal}_{\\mathrm{BKM}}(\\rho)\\ge \\operatorname{Scal}_{\\mathrm{BKM}}(\\sigma).\n$$",
+      "id": "weak-schur-increase",
+      "lean_fragment": "    petzBkmMoreMixed x y → petzBkmScalarCurvature y ≤ petzBkmScalarCurvature x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-14ee6bfbc6f1075294590afce8ead7a95a02a128",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the comparison through positive trace-one spectra, a real doubly stochastic mixing matrix, and the extended spectral curvature formula.",
+      "credit": "Gibilisco and Isola restate the conjecture of Dénes Petz (1994) in Conjecture 8.2. Their Theorem 5.3 credits J. Dittmann with the curvature formula.",
+      "motivation": "Petz asks whether mixing a quantum state increases BKM scalar curvature. An affirmative answer puts the maximum at the uniform spectrum in each positive dimension.",
+      "statement": "For every positive integer $n$, let $\\rho$ and $\\sigma$ be strictly positive definite complex $n\\times n$ density matrices. Write $\\rho\\succ\\sigma$ when the eigenvalue vector of $\\rho$ is more mixed than that of $\\sigma$, in the convention of Gibilisco and Isola. Prove or disprove the assertion that the scalar curvature of the Bogoliubov–Kubo–Mori metric on the manifold of strictly positive density matrices satisfies\n$$\n\\rho\\succ\\sigma \\quad\\Longrightarrow\\quad\n\\operatorname{Scal}_{\\mathrm{BKM}}(\\rho)\\ge \\operatorname{Scal}_{\\mathrm{BKM}}(\\sigma).\n$$",
+      "title": "Petz’s conjecture on scalar curvature monotonicity of the Bogoliubov–Kubo–Mori metric"
+    },
+    "zh": {
+      "contribution": "该形式化使用严格正且总和为一的谱、实双随机矩阵，以及在重合自变量处连续延拓的谱曲率公式。",
+      "credit": "Gibilisco 与 Isola 在猜想 8.2 重述佩茨于 1994 年提出的猜想，并在定理 5.3 将谱曲率公式归于 J. Dittmann。",
+      "motivation": "佩茨追问量子态的谱变得更混合时，BKM 标量曲率是否弱增。若猜想成立，均匀谱在每个正维数中达到全局最大曲率。",
+      "statement": "任取正整数 $n$，设 $\\rho$ 和 $\\sigma$ 为严格正定的复 $n\\times n$ 密度矩阵。沿用 Gibilisco 和 Isola 的记号，$\\rho\\succ\\sigma$ 表示 $\\rho$ 的特征值向量比 $\\sigma$ 的更混合。证明或否证以下断言。严格正定密度矩阵流形上的博戈柳博夫–久保–森度量的标量曲率满足\n$$\n\\rho\\succ\\sigma \\quad\\Longrightarrow\\quad\n\\operatorname{Scal}_{\\mathrm{BKM}}(\\rho)\\ge \\operatorname{Scal}_{\\mathrm{BKM}}(\\sigma).\n$$",
+      "title": "佩茨关于博戈柳博夫–久保–森度量标量曲率单调性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-171948-F022-PetzBKMScalarCurvature",
+  "review_scope": {
+    "boundary_cases": "Dimension one gives equality. Repeated and uniform spectra are included through continuous extension from distinct positive triples. Definition 2.5 requires strictly positive spectra.",
+    "correspondence": {
+      "conclusion": "The scalar curvature on the trace-one BKM manifold is at least as large at the more mixed state. The final Lean comparison is curvature of y ≤ curvature of x.",
+      "correspondence": "A Hermitian state supplies a positive spectrum with sum one and every admissible spectrum is realized diagonally. The spectral mixing characterization and curvature formula transfer the comparison.",
+      "definitions": "Definitions 2.2–2.6 and 2.8 fix the positive state space and mixing order. Theorem 2.1, equation (5.1), Theorem 5.3 and Definition 6.1 fix the spectral model and metric.",
+      "hypotheses": "The target uses one positive finite dimension, two strictly positive unit-sum spectra and a real doubly stochastic matrix mapping the second to the first.",
+      "reviewer": "site-review-twtLLI_cfWHnPh9-wGvANz1s4nrnW4xgZmUskP9nhi8",
+      "scope": "The target records the unconditional BKM conjecture. Theorem 8.1 gives the conditional WYD implication and the introduction reports evidence in dimension two.",
+      "source_statement": "Section 8, Conjecture 8.2, p. 15 of arXiv:math-ph/0407007v2 asks for the weak Schur increase of BKM scalar curvature."
+    },
+    "dependencies": "The paper provides the mixing characterization and the BKM spectral curvature formula. Lean uses Mathlib sums, logarithms, real derivatives, and the neighborhood limit of equation (5.1).",
+    "domains": "The model covers Fin n → ℝ for positive n, strictly positive coordinates of unit sum, and doubly stochastic real square matrices of that size.",
+    "nonvacuity": "The uniform spectrum is realized by a diagonal density matrix in every positive dimension. The identity matrix witnesses reflexivity, and the averaging matrix witnesses maximal mixing.",
+    "preparer": "site-publication-14ee6bfbc6f1075294590afce8ead7a95a02a128",
+    "reviewer": "site-review-twtLLI_cfWHnPh9-wGvANz1s4nrnW4xgZmUskP9nhi8",
+    "source_sha256": "9f052cf4b597ecfb823fe76165111171e0eb3a9a01e59610c108555eb57c7073",
+    "target_digest": "b9d1a1b8273bfad0a73da7e0d6e7c298e042b5094355786d47b18a7c299fbc05"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paolo Gibilisco",
+      "Tommaso Isola"
+    ],
+    "locator": "arXiv:math-ph/0407007v2, §8, Conjecture 8.2 (Petz conjecture), printed and PDF p. 15.",
+    "path": "README.md",
+    "prior_credit": "Gibilisco and Isola attribute the conjecture to Dénes Petz (1994) and restate it as Conjecture 8.2. Their introduction reports the 2 × 2 case and numerical evidence. Theorem 5.3 credits J. Dittmann with the spectral curvature formula. Theorem 8.1 proves the implication from the separate WYD Conjecture 8.1 and leaves the general BKM inequality open in this version.",
+    "revision": "14ee6bfbc6f1075294590afce8ead7a95a02a128",
+    "sha256": "9f052cf4b597ecfb823fe76165111171e0eb3a9a01e59610c108555eb57c7073"
+  },
+  "source_digest": "9f052cf4b597ecfb823fe76165111171e0eb3a9a01e59610c108555eb57c7073",
+  "sources": {
+    "README.md": {
+      "sha256": "9f052cf4b597ecfb823fe76165111171e0eb3a9a01e59610c108555eb57c7073"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped BigOperators Topology\n\n/-- The BKM Chentsov–Morotzova kernel for distinct positive arguments. -/\nnoncomputable def petzBkmKernel (x y : ℝ) : ℝ :=\n  (Real.log x - Real.log y) / (x - y)\n\n/-- Equation (5.1) for pairwise distinct positive arguments. -/\nnoncomputable def petzBkmHOffDiagonal (x y z : ℝ) : ℝ :=\n  let cxy := petzBkmKernel x y\n  let cxz := petzBkmKernel x z\n  let cyz := petzBkmKernel y z\n  let logDerivativeX := deriv (fun t => Real.log (petzBkmKernel t x)) z\n  let logDerivativeY := deriv (fun t => Real.log (petzBkmKernel t y)) z\n  let h1 := (cxy - z * cxz * cyz) / ((x - z) * (y - z) * cxz * cyz)\n  let h2 := (cxz - cyz) ^ 2 / ((x - y) ^ 2 * cxy * cxz * cyz)\n  let h3 := z * (logDerivativeX - logDerivativeY) / (x - y)\n  let h4 := z * logDerivativeX * logDerivativeY\n  h1 - h2 / 2 + 2 * h3 - h4\n\n/-- The continuous extension of (5.1), including coincident arguments. -/\nnoncomputable def petzBkmH (x y z : ℝ) : ℝ :=\n  limUnder\n    (nhdsWithin (x, y, z) {q : ℝ × ℝ × ℝ |\n      0 < q.1 ∧ 0 < q.2.1 ∧ 0 < q.2.2 ∧\n        q.1 ≠ q.2.1 ∧ q.1 ≠ q.2.2 ∧ q.2.1 ≠ q.2.2})\n    (fun q => petzBkmHOffDiagonal q.1 q.2.1 q.2.2)\n\n/-- Theorem 5.3 on trace-one states, with all spectral multiplicities counted. -/\nnoncomputable def petzBkmScalarCurvature {n : ℕ} (x : Fin n → ℝ) : ℝ :=\n  (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n, petzBkmH (x i) (x j) (x k)) -\n    (∑ i : Fin n, petzBkmH (x i) (x i) (x i)) +\n    (((n : ℝ) ^ 2 - 1) * ((n : ℝ) ^ 2 - 2)) / 4\n\n/-- The eigenvalues of a strictly positive density matrix. -/\ndef petzBkmDensitySpectrum {n : ℕ} (x : Fin n → ℝ) : Prop :=\n  (∀ i, 0 < x i) ∧ (∑ i : Fin n, x i) = 1\n\n/-- Theorem 2.1 characterizes the paper's mixing order by x = T y. -/\ndef petzBkmMoreMixed {n : ℕ} (x y : Fin n → ℝ) : Prop :=\n  ∃ T : Matrix (Fin n) (Fin n) ℝ,\n    (∀ i j, 0 ≤ T i j) ∧\n    (∀ i, (∑ j : Fin n, T i j) = 1) ∧\n    (∀ j, (∑ i : Fin n, T i j) = 1) ∧\n    ∀ i, x i = ∑ j : Fin n, T i j * y j\n\n/-- Gibilisco and Isola, arXiv:math-ph/0407007v2, Conjecture 8.2. -/\nnoncomputable def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (x y : Fin n → ℝ), 0 < n →\n    petzBkmDensitySpectrum x → petzBkmDensitySpectrum y →\n    petzBkmMoreMixed x y → petzBkmScalarCurvature y ≤ petzBkmScalarCurvature x\n",
+    "state": "preparing",
+    "target_digest": "b9d1a1b8273bfad0a73da7e0d6e7c298e042b5094355786d47b18a7c299fbc05"
+  },
+  "target_id": "proposition"
+}
