@@ -24,6 +24,30 @@
           "value": "该不等式将用谱混合序比较任意有限维 BKM 几何的标量曲率，并推出最大混合态达到全局最大标量曲率。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one gives equality. Repeated and uniform spectra are included through continuous extension from distinct positive triples. Definition 2.5 requires strictly positive spectra.",
+        "correspondence": {
+          "conclusion": "The scalar curvature on the trace-one BKM manifold is at least as large at the more mixed state. The final Lean comparison is curvature of y ≤ curvature of x.",
+          "correspondence": "A Hermitian state supplies a positive spectrum with sum one and every admissible spectrum is realized diagonally. The spectral mixing characterization and curvature formula transfer the comparison.",
+          "definitions": "Definitions 2.2–2.6 and 2.8 fix the positive state space and mixing order. Theorem 2.1, equation (5.1), Theorem 5.3 and Definition 6.1 fix the spectral model and metric.",
+          "hypotheses": "The target uses one positive finite dimension, two strictly positive unit-sum spectra and a real doubly stochastic matrix mapping the second to the first.",
+          "reviewer": "site-review-twtLLI_cfWHnPh9-wGvANz1s4nrnW4xgZmUskP9nhi8",
+          "scope": "The target records the unconditional BKM conjecture. Theorem 8.1 gives the conditional WYD implication and the introduction reports evidence in dimension two.",
+          "source_statement": "Section 8, Conjecture 8.2, p. 15 of arXiv:math-ph/0407007v2 asks for the weak Schur increase of BKM scalar curvature."
+        },
+        "dependencies": "The paper provides the mixing characterization and the BKM spectral curvature formula. Lean uses Mathlib sums, logarithms, real derivatives, and the neighborhood limit of equation (5.1).",
+        "domains": "The model covers Fin n → ℝ for positive n, strictly positive coordinates of unit sum, and doubly stochastic real square matrices of that size.",
+        "evidence": {
+          "audit_sha256": "90dbc00e06e31d95ea7d5db4e5576535515d97cac1c411b6a36b92cca2efbe47",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d4adbf8574335f5030ca76696d4b676ea7d2e3feeb05c29d5a925f9f2b3448e2"
+        },
+        "nonvacuity": "The uniform spectrum is realized by a diagonal density matrix in every positive dimension. The identity matrix witnesses reflexivity, and the averaging matrix witnesses maximal mixing.",
+        "preparer": "site-publication-14ee6bfbc6f1075294590afce8ead7a95a02a128",
+        "reviewer": "site-review-twtLLI_cfWHnPh9-wGvANz1s4nrnW4xgZmUskP9nhi8",
+        "source_sha256": "9f052cf4b597ecfb823fe76165111171e0eb3a9a01e59610c108555eb57c7073",
+        "target_digest": "b9d1a1b8273bfad0a73da7e0d6e7c298e042b5094355786d47b18a7c299fbc05"
+      },
       "source": {
         "authors": [
           "Paolo Gibilisco",
@@ -35,7 +59,7 @@
         "revision": "14ee6bfbc6f1075294590afce8ead7a95a02a128",
         "sha256": "9f052cf4b597ecfb823fe76165111171e0eb3a9a01e59610c108555eb57c7073"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b9d1a1b8273bfad0a73da7e0d6e7c298e042b5094355786d47b18a7c299fbc05"
     }
   }
