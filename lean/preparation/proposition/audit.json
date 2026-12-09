@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one contributes the single trace-one spectrum (1), where every comparison is equality. Strict positivity is retained in all dimensions.",
+      "clause": "positive-dimensions",
+      "conclusion": "Each ordered pair of same-sized density matrices enters through its two spectra. The hypotheses retain every pair admitted by the paper.",
+      "definitions": "Definition 2.5 gives strictly positive complex Hermitian trace-one matrices. A spectrum is represented by a function Fin n → ℝ.",
+      "dependencies": "Definition 2.5 and the Hermitian spectral theorem give positive eigenvalues with sum one. Theorem 5.3 gives a spectral expression for curvature.",
+      "hypotheses": "Both spectra must satisfy petzBkmDensitySpectrum. The positivity guard on n is an explicit premise of the universal statement.",
+      "nonvacuity": "The uniform vector with all entries 1/n is admissible in every positive dimension and is realized by the corresponding diagonal matrix.",
+      "quantifiers": "The proposition ranges over all natural dimensions n and all ordered pairs of real spectra of that common length, with 0 < n.",
+      "scope_and_credit": "This is the density-state domain used in Theorem 8.1 and the domain of Petz’s conjecture as stated in Conjecture 8.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues occur as distinct index positions with the same value. The uniform spectrum is included and zero eigenvalues are excluded.",
+      "clause": "density-spectra",
+      "conclusion": "Every admissible tuple comes from a diagonal state, and every strictly positive trace-one state supplies an admissible tuple of its eigenvalues.",
+      "definitions": "The spectrum condition encodes the eigenvalue tuple of a positive Hermitian state through coordinate positivity and unit total mass.",
+      "dependencies": "Definition 2.1 identifies the positive simplex. Definitions 2.5 and 2.6 use the density-state space and eigenvalues with multiplicity.",
+      "hypotheses": "The two spectrum assumptions are checked independently. The spectra can be enumerated in any order.",
+      "nonvacuity": "The diagonal matrix with entries x i realizes any tuple satisfying the condition and shows that the representation covers the positive probability simplex.",
+      "quantifiers": "Each position i in Fin n must have a strictly positive entry, and the sum condition includes every position once, with multiplicities.",
+      "scope_and_credit": "The spectral formulation retains the complex Hermitian geometry because it uses Dittmann’s full quantum scalar curvature at each spectrum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed in each partial sum and in the order itself. At n=1 the witness is the single entry 1 and the partial-sum tests are empty.",
+      "clause": "spectral-mixing",
+      "conclusion": "The witness realizes x as a doubly stochastic mixture of y, so the relation orders the state with spectrum x as the more mixed one.",
+      "definitions": "T has nonnegative entries, unit row sums and unit column sums. The resulting coordinate formula represents multiplication of T by y.",
+      "dependencies": "Definitions 2.2, 2.3 and 2.6 fix the relation, and Theorem 2.1 equates the partial-sum condition with the real doubly stochastic representation.",
+      "hypotheses": "The spectra already have total mass one. For each 1 ≤ k < n the k largest x entries have sum at most the corresponding sum for y.",
+      "nonvacuity": "The identity matrix witnesses mixing of any admissible spectrum with itself. The matrix with all entries 1/n maps any admissible y to the uniform spectrum.",
+      "quantifiers": "There exists one real n by n matrix T. Its entry conditions quantify over all i and j, and the product identity holds at every output index i.",
+      "scope_and_credit": "The paper uses ρ ≻ σ for the more mixed ρ. This notation agrees with Definitions 2.3 and 2.6 of Gibilisco and Isola.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal limit of the kernel is 1/x. Repeated arguments of the curvature expression are evaluated through petzBkmH.",
+      "clause": "normalized-bkm-kernel",
+      "conclusion": "The logarithm divided difference is the kernel of the normalized BKM metric. The target uses its off-diagonal expression to build equation (5.1).",
+      "definitions": "Inserting f₁(t)=(t−1)/log(t) in c_f(x,y)=1/(y f(x/y)) gives the logarithm divided difference used by petzBkmKernel.",
+      "dependencies": "The normalized kernel is given on p. 12, Definition 6.1 gives f₁, and the opening paragraph of p. 14 identifies the BKM metric.",
+      "hypotheses": "For positive distinct inputs the logarithm divided difference is positive. The normalization f₁(1)=1 gives the same-point kernel value 1/x.",
+      "nonvacuity": "For distinct positive pairs the kernel is directly evaluable. The derivative of the logarithm at a positive x gives the diagonal value by continuation.",
+      "quantifiers": "The kernel expression is used off the diagonal for positive scalar arguments x and y. Its generating function has positive scalar input.",
+      "scope_and_credit": "Petz is credited for the metric correspondence in Theorem 5.2 [35]. The choice f₁ fixes the BKM metric normalization used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive locus includes points with exactly two equal entries and with all three entries equal. All are limits of distinct positive triples.",
+      "clause": "coincident-curvature-arguments",
+      "conclusion": "The limit from the distinct locus is the continuously extended BKM expression used in every term of the spectral scalar curvature.",
+      "definitions": "The definitions match h₁, h₂, h₃ and h₄ with multipliers 1, −1/2, 2 and −1. Both logarithmic derivatives use the first argument evaluated at z.",
+      "dependencies": "Equation (5.1) on p. 12 states the four terms and the absence of essential singularities at coincidences. Lean uses deriv and the corresponding neighborhood limit.",
+      "hypotheses": "The filter restricts the approach to the positive, pairwise distinct locus. At an off-diagonal triple, t may vary near z while staying distinct from x and y.",
+      "nonvacuity": "Distinct positive triples are dense in the positive locus. The source’s regularity at coincidences makes this limit unique.",
+      "quantifiers": "Equation (5.1) is evaluated on all pairwise distinct positive triples and extended to every triple of positive coordinates.",
+      "scope_and_credit": "The extended curvature formula is the one used for Dittmann’s expression in Theorem 5.3. The extension is part of the curvature definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues are counted with multiplicities, using the limit in petzBkmH at coincidences. In dimension one the sums cancel and the correction is zero.",
+      "clause": "trace-one-curvature",
+      "conclusion": "This defines the scalar curvature on Dₙ¹ in Theorem 5.3. Both curvature values in the conclusion use the same dimension and normalization.",
+      "definitions": "The expression is the triple sum of extended h, minus the single diagonal sum, plus the trace-one correction (n²−1)(n²−2)/4.",
+      "dependencies": "Theorem 5.3 p. 13 supplies both sums and the additive hypersurface correction, using the function h from equation (5.1) on p. 12.",
+      "hypotheses": "The trace-one correction applies to density states with positive spectrum and unit total mass. Indexing the sums counts all spectral multiplicities.",
+      "nonvacuity": "Theorem 5.3 applies to any strictly positive trace-one spectrum, including the uniform state where every h-value uses the fully diagonal extension.",
+      "quantifiers": "The triple sum runs independently over all ordered index triples in Fin n, and the subtraction sums one diagonal term for each spectral index.",
+      "scope_and_credit": "The spectral formula is credited to J. Dittmann [12]. Conjecture 8.2 concerns monotonicity of this curvature after specializing the metric to BKM.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality is weak, with equality permitted for equal spectra or permutations. The maximally mixed state is included among the admissible states.",
+      "clause": "weak-schur-increase",
+      "conclusion": "The displayed Scal_BKM(ρ) ≥ Scal_BKM(σ) is exactly petzBkmScalarCurvature y ≤ petzBkmScalarCurvature x under the chosen naming.",
+      "definitions": "The two outputs are the scalar curvature of the same normalized BKM metric on the manifold of positive, trace-one states.",
+      "dependencies": "Definition 2.8 gives the Schur-increase direction and Conjecture 8.2 gives the exact weak inequality. Theorem 8.1 derives it conditional on Conjecture 8.1.",
+      "hypotheses": "The relation petzBkmMoreMixed x y asserts that the spectrum of ρ is the more mixed spectrum. Both positive trace-one spectrum premises are retained.",
+      "nonvacuity": "The uniform spectrum can occur as x for any y, so the implication yields a global curvature maximum at the maximally mixed state if the conjecture holds.",
+      "quantifiers": "The inequality is required for every admissible ordered pair, in every positive finite dimension, whenever the corresponding spectra satisfy the mixing premise.",
+      "scope_and_credit": "Dénes Petz is credited via [34], and Gibilisco and Isola restate the conjecture. The paper reports two-dimensional evidence and a conditional theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d4adbf8574335f5030ca76696d4b676ea7d2e3feeb05c29d5a925f9f2b3448e2",
+  "repository": "lean4human/L4H-20261209-171948-F022-PetzBKMScalarCurvature",
+  "reviewer_operation": "site-review-twtLLI_cfWHnPh9-wGvANz1s4nrnW4xgZmUskP9nhi8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target.lean cover the entire unconditional BKM inequality of Conjecture 8.2. They retain all positive finite dimensions, strict positivity and trace one for both states, spectral multiplicities and the direction of mixing and curvature. The target uses the normalized BKM specialization of equation (5.1) and Theorem 5.3, including the continuous extension and trace-one correction. Definitions 2.5–2.8 and Theorem 2.1 supply the spectral correspondence. Theorem 8.1 gives a conditional derivation from the separate Conjecture 8.1.",
+  "source_digest": "9f052cf4b597ecfb823fe76165111171e0eb3a9a01e59610c108555eb57c7073",
+  "target_id": "proposition"
+}
